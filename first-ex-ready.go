@@ -3,10 +3,11 @@ package main
 import (
 	"fmt"
 	"strconv"
+	"math"
 )
 
 func main() {
-	first_ex()
+	dop_ex()
 	// test()
 }
 
@@ -14,8 +15,7 @@ func main() {
 func first_ex() {
 	println("\nПервое задание\n\n")
 	print("Возведение в квадрат: ")
-	var a int = 1
-	fmt.Printf("%v квадрат числа %v ", a*a, a)
+	var a int = 0
 	for a < 10 {
 		a += 1
 		fmt.Printf("\n%v квадрат числа %v ", a*a, a)
@@ -130,7 +130,7 @@ func sixth_ex() {
 func seventh_ex() {
 	print("\nСедьмое задание\n\n")
 
-	a := -10
+	a := 0
 	if a < 0 {
 		fmt.Printf("Число %v отрицательное", a)
 	} else if a > 0 {
@@ -219,6 +219,8 @@ func tenth_ex() {
 // Требуется вывести слово YES, если год является високосным и NO - в противном случае.
 
 func eleventh_ex() {
+		print("\nОдиннадцатое задание\n\n")
+
 	year := 2024
 
 	if (year%400 == 0) || (year%4 == 0 && year%100 != 0) {
@@ -356,3 +358,49 @@ func twelth_ex() {
 // 		fmt.Printf("%v ", third_couple[i])
 // 	}
 // }
+
+// Вычислить период колебаний математического маятника найти циклическую частоту
+
+func dop_ex(){
+	fmt.Printf("Период колебаний t = %.2f секунд", T())
+}
+
+func T() float64{
+	w := W()
+	t := 6.0/w
+	return t
+}
+
+func W() float64{
+	
+	k := 150.0
+	print("Введите жесткость пружины k (в Н/м): ")
+	fmt.Scan(&k)
+	m := M()
+	w := math.Sqrt(k/m)
+	return w
+}
+
+func M() float64{
+	p := 7800.0
+	v := 23.7
+	print("Введите плотность материала p (в кг/куб. метр): ")
+	fmt.Scan(&p)
+	print("Введите объем v (в кубических метрах): ")
+	fmt.Scan(&v)
+	m := p*v
+	return m
+}
+
+// func R() int{
+// 	r := 100
+// 	return r
+// }
+
+
+
+// Найти t
+// период колебаний t = 6/w
+// циклическая частота колебаний пружинного маятника w = sqrt(k/m)
+// k = 150
+// масса m = p*v
